@@ -1,0 +1,355 @@
+@layer base {
+
+  /* ==========================================================================
+     Universal
+     ========================================================================== */
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+
+    border-color: var(--border);
+
+    outline-color: var(--ring);
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+
+    text-size-adjust: 100%;
+
+    -webkit-font-smoothing: antialiased;
+
+    -moz-osx-font-smoothing: grayscale;
+
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+
+    hanging-punctuation: first last;
+  }
+
+  body {
+    min-height: 100vh;
+
+    background: var(--background);
+
+    color: var(--foreground);
+
+    font-family: var(--font-sans);
+
+    line-height: 1.6;
+
+    text-rendering: optimizeLegibility;
+
+    overflow-x: hidden;
+  }
+
+  /* ==========================================================================
+     Typography
+     ========================================================================== */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: inherit;
+
+    font-family: var(--font-heading);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  h2 {
+    font-size: clamp(1.875rem, 3vw, 2.75rem);
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+  }
+
+  h4 {
+    font-size: 1.25rem;
+  }
+
+  h5 {
+    font-size: 1.125rem;
+  }
+
+  h6 {
+    font-size: 1rem;
+  }
+
+  p {
+    color: inherit;
+
+    text-wrap: pretty;
+  }
+
+  small {
+    font-size: .875rem;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+  }
+
+  code {
+    background: var(--muted);
+
+    padding: .15rem .35rem;
+
+    border-radius: var(--radius-sm);
+
+    font-size: .875em;
+  }
+
+  pre {
+    overflow-x: auto;
+
+    padding: 1rem;
+
+    border-radius: var(--radius-lg);
+
+    background: var(--card);
+  }
+
+  /* ==========================================================================
+     Links
+     ========================================================================== */
+
+  a {
+    color: inherit;
+
+    text-decoration: none;
+
+    transition:
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  a:hover {
+    color: var(--primary);
+  }
+
+  /* ==========================================================================
+     Lists
+     ========================================================================== */
+
+  ul,
+  ol {
+    padding-left: 1.25rem;
+  }
+
+  li {
+    margin-block: .25rem;
+  }
+
+  /* ==========================================================================
+     Images
+     ========================================================================== */
+
+  img,
+  picture,
+  svg,
+  canvas,
+  video {
+    display: block;
+
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  /* ==========================================================================
+     Tables
+     ========================================================================== */
+
+  table {
+    width: 100%;
+
+    border-collapse: collapse;
+  }
+
+  th {
+    text-align: left;
+
+    font-weight: 600;
+  }
+
+  th,
+  td {
+    padding: .875rem;
+
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ==========================================================================
+     Forms
+     ========================================================================== */
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--text-placeholder);
+  }
+
+  textarea {
+    resize: vertical;
+
+    min-height: 120px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+
+    opacity: var(--opacity-disabled);
+  }
+
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    opacity: var(--opacity-disabled);
+
+    cursor: not-allowed;
+  }
+
+  /* ==========================================================================
+     Horizontal Rule
+     ========================================================================== */
+
+  hr {
+    border: 0;
+
+    border-top: 1px solid var(--border);
+
+    margin-block: 2rem;
+  }
+
+  /* ==========================================================================
+     Selection
+     ========================================================================== */
+
+  ::selection {
+    background: var(--primary);
+
+    color: var(--primary-foreground);
+  }
+
+  /* ==========================================================================
+     Scrollbar
+     ========================================================================== */
+
+  * {
+    scrollbar-width: thin;
+
+    scrollbar-color:
+      var(--border-strong)
+      transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+
+  /* ==========================================================================
+     Focus
+     ========================================================================== */
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+
+    outline-offset: 2px;
+  }
+
+  /* ==========================================================================
+     Accessibility
+     ========================================================================== */
+
+  [hidden] {
+    display: none !important;
+  }
+
+  :disabled {
+    user-select: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+      animation-duration: .01ms !important;
+
+      animation-iteration-count: 1 !important;
+
+      transition-duration: .01ms !important;
+
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @media print {
+
+    body {
+      background: white;
+    }
+
+    a {
+      color: black;
+    }
+  }
+}
