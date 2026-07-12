@@ -1,24 +1,47 @@
 'use client'
 
 import type { ReactNode } from 'react'
+
+import { Toaster } from '@/components/ui/sonner'
+
 import { AuthProvider } from './auth-provider'
-import { Toaster } from '../ui/sonner'
+import { QueryProvider } from './query-provider'
 
 interface AppProvidersProps {
   children: ReactNode
 }
 
+/**
+ * -----------------------------------------------------------------------------
+ * ExpoCon Application Providers
+ * -----------------------------------------------------------------------------
+ *
+ * Central composition root for all client-side providers.
+ *
+ * Provider Order
+ * -----------------------------------------------------------------------------
+ * QueryProvider
+ *   └── AuthProvider
+ *         └── Toaster
+ *               └── Application
+ *
+ * Future Providers
+ * -----------------------------------------------------------------------------
+ * - ThemeProvider
+ * - TooltipProvider
+ * - CommandProvider
+ * - AnalyticsProvider
+ * -----------------------------------------------------------------------------
+ */
+
 export function AppProviders({ children }: AppProvidersProps) {
   return (
-    <AuthProvider>
-      {/* <QueryProvider> */}
-      {/* <ThemeProvider> */}
-      {/* <TooltipProvider> */}
-      <Toaster richColors position="bottom-right" closeButton />
-      {children}
-      {/* </TooltipProvider> */}
-      {/* </ThemeProvider> */}
-      {/* </QueryProvider> */}
-    </AuthProvider>
+    <QueryProvider>
+      <AuthProvider>
+        <Toaster richColors position="bottom-right" closeButton />
+
+        {children}
+      </AuthProvider>
+    </QueryProvider>
   )
 }
