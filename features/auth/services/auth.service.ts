@@ -1,5 +1,5 @@
 import { api, ApiSuccessResponse } from '@/lib/api'
-import type { AuthSession, LoginRequest, VerifyEmailResponse } from '../types/auth.types'
+import type { AuthSession, LoginRequest, LogoutResponse, VerifyEmailResponse } from '../types/auth.types'
 import type { ApiResponse } from '@/types/api.types'
 import type { ForgotPasswordRequest, ForgotPasswordResponse} from '../types/auth.types'
 import type {ResetPasswordRequest} from '../types/auth.types'
@@ -60,20 +60,7 @@ export const authService = {
     return response.data
   },
 
-  /**
-   * Logout
-   */
-  async logout(): Promise<ApiResponse<null>> {
-    const response = await api.post<ApiResponse<null>>(
-      '/api/auth/logout',
-      undefined,
-      {
-        credentials: 'include',
-      },
-    )
-
-    return response.data
-  },
+  
 
   /* ------------------------------------------------------------------------ */
   /* Password                                                                  */
@@ -164,7 +151,45 @@ export const authService = {
 
     return response.data
   },
+
+  /**
+   * -----------------------------------------------------------------------------
+   * Logout
+   * -----------------------------------------------------------------------------
+   */
+
+  async logout(): Promise<LogoutResponse> {
+  const response = await api.post<LogoutResponse>(
+    '/api/auth/logout',
+    undefined,
+    {
+      skipTokenRefresh: true,
+    },
+  )
+
+  return response.data
+},
+
+
+  /**
+ * Verify a staff invitation token.
+ */
+acceptInvitation(token: string) {
+  return api.get<void>(`/api/auth/accept-invitation/${token}`);
+},
+
+/**
+ * Set password after accepting a staff invitation.
+ */
+setPassword(token: string, password: string) {
+  return api.post<void>(`/api/auth/set-password/${token}`, {
+    password,
+  });
 }
+}
+
+
+
 
 
 

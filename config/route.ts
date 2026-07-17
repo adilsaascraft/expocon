@@ -40,6 +40,8 @@ export const ROUTES = {
     signup: '/signup',
     forgotPassword: '/forgot-password',
     resetPassword: '/reset-password',
+    setPassword: '/set-password',
+    acceptInvitation: '/accept-invitation',
   },
 
   dashboard: {

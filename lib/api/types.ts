@@ -31,10 +31,7 @@ export interface QueryParams {
     | Array<string | number | boolean>
 }
 
-export interface ApiRequestOptions extends Omit<
-  RequestInit,
-  'body' | 'method'
-> {
+export interface ApiRequestOptions extends Omit<RequestInit, 'body' | 'method'> {
   /**
    * Query string parameters.
    *
@@ -93,12 +90,22 @@ export interface ApiRequestOptions extends Omit<
    * Public endpoints
    */
   skipAuth?: boolean
+
+  /**
+   * Skip automatic refresh token flow.
+   *
+   * Useful for:
+   * - Logout
+   * - Refresh endpoint
+   */
+  skipTokenRefresh?: boolean
 }
 
 export interface ApiSuccessResponse<T> {
   data: T
   status: number
   headers: Headers
+  message?: string
 }
 
 export interface ApiErrorResponse {

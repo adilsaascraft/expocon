@@ -4,11 +4,68 @@
 
 @custom-variant dark (&:is(.dark *));
 
+
+.custom-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Thin scrollbar (modern UI) */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 100, 100, 0.4);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(100, 100, 100, 0.7);
+}
+
+/* Firefox support */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 100, 100, 0.4) transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+
+:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 100, 100, 0.5);
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 1px;
+  height: 1px;
+}
+
+/* Hide scrollbar but keep scrolling */
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 --color-accent-purple: var(--accent-purple);
 --color-accent-purple-hover: var(--accent-purple-hover);
+--color-primary-dark: var(--primary-dark);
+--color-secondary-dark: var(--secondary-dark);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
@@ -55,6 +112,8 @@
   --foreground: oklch(0.145 0 0);
 --accent-purple: #7c3aed;
 --accent-purple-hover: #6d28d9;
+--primary-dark: #0F172A;
+--secondary-dark: #101831;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -126,7 +185,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-primary-dark text-background;
   }
   html {
     @apply font-sans;

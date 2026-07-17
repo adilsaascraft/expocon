@@ -9,11 +9,18 @@ import { api } from '@/lib/api'
 import { useIsAuthReady } from '@/features/auth/store/auth.selectors'
 import { useAuthStore } from '@/features/auth/store/auth.store'
 
+import { useRouter } from 'next/navigation'
+import { useQueryClient } from '@tanstack/react-query'
+import { ROUTES } from '@/config/route'
+
 interface AuthProviderProps {
   children: React.ReactNode
 }
 
 export function AuthProvider({ children }: AuthProviderProps) {
+  const router = useRouter()
+
+  const queryClient = useQueryClient()
   const initialized = useRef(false)
 
   const restore = useAuthStore((state) => state.restore)
@@ -29,7 +36,15 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     initialized.current = true
 
-    api.setLogoutHandler(logout)
+    api.setLogoutHandler(async () => {
+      api.reset()
+
+      logout()
+
+      queryClient.clear()
+
+      router.replace(ROUTES.public.home)
+    })
 
     const bootstrap = async () => {
       try {

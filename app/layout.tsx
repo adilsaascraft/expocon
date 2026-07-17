@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 
 import './global.css'
-
 import Footer from '@/components/common/footer'
 import { AppProviders } from '@/components/providers/app-providers'
 import { colors } from '@/styles/colors'
@@ -33,13 +32,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
-        className="min-h-screen flex flex-col"
-        style={{
-          backgroundColor: colors.background.dark,
-          color: colors.text.inverse,
-        }}
-      >
+        className="min-h-screen flex flex-col bg-primary-dark">
         <AppProviders>
+          
           <main className="flex-1">{children}</main>
 
           <Footer />

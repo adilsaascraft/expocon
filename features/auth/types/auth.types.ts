@@ -7,8 +7,6 @@
  * -----------------------------------------------------------------------------
  */
 
-import { BLOCKED_PAGES } from "next/dist/shared/lib/constants"
-
 /* -------------------------------------------------------------------------- */
 /* User Roles                                                                  */
 /* -------------------------------------------------------------------------- */
@@ -247,6 +245,20 @@ export interface RegisterResponse {
  */
 
 export interface VerifyEmailResponse {
+  success: boolean
+  message: string
+  data: null
+}
+
+
+
+/**
+ * -----------------------------------------------------------------------------
+ * Logout
+ * -----------------------------------------------------------------------------
+ */
+
+export interface LogoutResponse {
   success: boolean
   message: string
   data: null

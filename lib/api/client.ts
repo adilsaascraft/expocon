@@ -39,12 +39,15 @@ import { ApiResponse } from '@/types/api.types'
  * -----------------------------------------------------------------------------
  */
 
+
+
 class ApiClient implements IApiClient {
   /**
    * ---------------------------------------------------------------------------
    * Authentication State
    * ---------------------------------------------------------------------------
    */
+  private isLoggingOut = false
 
   private accessToken: string | null = null
 
@@ -154,15 +157,23 @@ class ApiClient implements IApiClient {
 
         return session
       } catch {
-        this.clearAccessToken()
+  this.reset()
 
-        this.logoutHandler?.()
+  if (!this.isLoggingOut) {
+    this.isLoggingOut = true
 
-        return null
-      } finally {
-        this.refreshPromise = null
-      }
-    })()
+    try {
+      await this.logoutHandler?.()
+    } finally {
+      this.isLoggingOut = false
+    }
+  }
+
+  return null
+} finally {
+  this.refreshPromise = null
+} 
+})()
 
     return this.refreshPromise
   }
@@ -326,13 +337,17 @@ class ApiClient implements IApiClient {
            * ---------------------------------------------------------------------
            */
 
-          if (response.status === 401 && !options.skipAuth) {
-            const session = await this.refreshAccessToken()
+         if (
+           response.status === 401 &&
+           !options.skipAuth &&
+           !options.skipTokenRefresh
+         ) {
+           const session = await this.refreshAccessToken()
 
-            if (session) {
-              continue
-            }
-          }
+           if (session) {
+             continue
+           }
+         }
 
           throw ApiError.fromResponse(errorResponse)
         }
