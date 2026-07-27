@@ -1,11 +1,11 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
-
-import { Menu, LogIn, LogOut } from 'lucide-react'
+import { usePathname, useRouter } from 'next/navigation'
+import { Menu, LogIn, Compass } from 'lucide-react'
 
 import { ROUTES } from '@/config/route'
-
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import {
@@ -21,10 +21,6 @@ import { RoleNavigation } from './role-navigation'
 
 import type { UserRole } from '@/features/auth/types/auth.types'
 
-interface NavigationItem {
-  label: string
-  href: string
-}
 
 interface MobileDrawerProps {
   authenticated: boolean
@@ -33,8 +29,9 @@ interface MobileDrawerProps {
   email?: string
   profileImage?: string | null
   role?: UserRole
+  lastLoginAt?: string | null
 
-  navigation: NavigationItem[]
+  logoutLoading?: boolean
 
   onLogout: () => void
 }
@@ -45,30 +42,46 @@ export function MobileDrawer({
   email,
   profileImage,
   role,
-  navigation,
+  lastLoginAt,
+  logoutLoading,
   onLogout,
 }: MobileDrawerProps) {
+  const pathname = usePathname()
+  const router = useRouter()
+
+  const [open, setOpen] = useState(false)
+
+  const handleProfile = () => {
+    if (!role) return
+
+    setOpen(false)
+    router.push(`/${role}/profile/myprofile`)
+  }
+
+  const handleLogout = () => {
+    setOpen(false)
+    onLogout()
+  }
+
   return (
-    <Sheet>
-      <SheetTrigger>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="lg:hidden"
-          aria-label="Open navigation menu"
-        >
-          <Menu className="h-6 w-6" />
-        </Button>
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetTrigger
+        render={
+          <Button
+            variant="ghost"
+            size="icon"
+            className="lg:hidden"
+            aria-label="Open navigation menu"
+          />
+        }
+      >
+        <Menu className="mr-4 h-6 w-6" />
       </SheetTrigger>
 
       <SheetContent side="right" className="flex w-80 flex-col">
         <SheetHeader>
-          <SheetTitle>Menu</SheetTitle>
+          <SheetTitle className="font-bold">My Account</SheetTitle>
         </SheetHeader>
-
-        {/* -------------------------------------------------------------- */}
-        {/* Authentication                                                 */}
-        {/* -------------------------------------------------------------- */}
 
         {authenticated && fullName && email ? (
           <>
@@ -76,71 +89,50 @@ export function MobileDrawer({
               fullName={fullName}
               email={email}
               profileImage={profileImage}
-              role={role}
-              className="py-6"
+              lastLoginAt={lastLoginAt}
+              logoutLoading={logoutLoading}
+              onProfile={handleProfile}
+              onLogout={handleLogout}
             />
 
-            <Separator />
+            <Separator className="my-4" />
           </>
         ) : (
           <>
-            <Link href={ROUTES.auth.login}>
-              <Button className="w-full bg-accent-purple text-white hover:bg-accent-purple-hover">
-                <LogIn className="mr-2 h-4 w-4" />
-                Sign In
-              </Button>
-            </Link>
+            <div className="space-y-4 px-2 text-center">
+              <div className="space-y-2">
+                <div className="flex justify-center">
+                  <div className="rounded-full bg-accent-purple/10 p-2">
+                    <Compass className="h-5 w-5 text-accent-purple" />
+                  </div>
+                </div>
 
-            <Separator className="my-6" />
+                <h1 className="text-xl font-bold tracking-tight">
+                  Welcome to ExpoCon
+                </h1>
+
+                <p className="text-xs leading-5 text-muted-foreground">
+                  Discover exhibitions, conferences, venues, organizers and
+                  suppliers across India.
+                </p>
+              </div>
+
+              <Link href={ROUTES.auth.login} className="block">
+                <Button className="w-full bg-accent-purple text-sm text-white hover:bg-accent-purple-hover">
+                  <LogIn className="mr-2 h-4 w-4" />
+                  Sign In
+                </Button>
+              </Link>
+            </div>
+
+            <Separator className="my-4" />
           </>
         )}
-
-        {/* -------------------------------------------------------------- */}
-        {/* Public Navigation                                              */}
-        {/* -------------------------------------------------------------- */}
-
-        <nav className="space-y-1">
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="block rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* -------------------------------------------------------------- */}
-        {/* Role Navigation                                                */}
-        {/* -------------------------------------------------------------- */}
 
         {authenticated && role && (
-          <>
-            <Separator className="my-6" />
-
-            <RoleNavigation role={role} />
-          </>
-        )}
-
-        {/* -------------------------------------------------------------- */}
-        {/* Logout                                                         */}
-        {/* -------------------------------------------------------------- */}
-
-        {authenticated && (
-          <>
-            <Separator className="my-6" />
-
-            <Button
-              type="button"
-              variant="ghost"
-              className="justify-start text-destructive hover:text-destructive"
-              onClick={onLogout}
-            >
-              <LogOut className="mr-2 h-4 w-4" />
-              Logout
-            </Button>
-          </>
+          <div className="flex-1 overflow-y-auto custom-scroll pb-6 pr-2">
+            <RoleNavigation role={role} onNavigate={() => setOpen(false)} />
+          </div>
         )}
       </SheetContent>
     </Sheet>

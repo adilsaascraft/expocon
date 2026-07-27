@@ -12,7 +12,6 @@
 /* -------------------------------------------------------------------------- */
 
 export const UserRole = {
-  USER: 'user',
   PARTNER: 'partner',
   STAFF: 'staff',
   ADMIN: 'admin',

@@ -87,7 +87,7 @@ export function MasterDataForm<TFormValues extends FieldValues>({
           name={field.key}
           render={({ field: inputField }) => (
             <FormItem>
-              <FormLabel>{field.label}</FormLabel>
+              <FormLabel className='font-semibold text-md'>{field.label}</FormLabel>
 
               <FormControl>
                 <Input
@@ -104,7 +104,11 @@ export function MasterDataForm<TFormValues extends FieldValues>({
           )}
         />
 
-        <Button type="submit" className="w-full" disabled={isPending}>
+        <Button
+          type="submit"
+          className="w-full bg-accent-purple text-white hover:bg-accent-purple-hover"
+          disabled={isPending}
+        >
           {submitLabel}
         </Button>
       </form>

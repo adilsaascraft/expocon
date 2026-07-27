@@ -93,7 +93,7 @@ export function ForgotPasswordForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="mx-auto w-full max-w-md"
+      className="p-1 mx-auto w-full max-w-md"
     >
       <div className="rounded-2xl border bg-dark p-8 shadow-xl">
         <div className="space-y-2 text-center">

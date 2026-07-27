@@ -1,19 +1,12 @@
 'use client'
 
-import Link from 'next/link'
-
-import { LogOut } from 'lucide-react'
-
 import { Separator } from '@/components/ui/separator'
-import { Button } from '@/components/ui/button'
+
+import type { NavigationGroup } from '@/constants/routes/role-based-navigation'
+import type { UserRole } from '@/features/auth/types/auth.types'
 
 import { ProfileSummary } from './profile-summary'
-import { UserRole } from '@/features/auth/types/auth.types'
-
-interface NavigationItem {
-  label: string
-  href: string
-}
+import { RoleNavigation } from './role-navigation'
 
 interface ProfileMenuProps {
   fullName: string
@@ -21,9 +14,15 @@ interface ProfileMenuProps {
 
   profileImage?: string | null
 
-  role?: UserRole
+  role: UserRole
 
-  navigation: NavigationItem[]
+  lastLoginAt?: string | null
+
+  logoutLoading?: boolean
+
+  navigation: NavigationGroup[]
+
+  onProfile: () => void
 
   onLogout: () => void
 }
@@ -33,59 +32,30 @@ export function ProfileMenu({
   email,
   profileImage,
   role,
+  lastLoginAt,
+  logoutLoading,
   navigation,
+  onProfile,
   onLogout,
 }: ProfileMenuProps) {
   return (
     <div className="flex h-full flex-col">
-      {/* ------------------------------------------------------------------ */}
-      {/* Profile                                                            */}
-      {/* ------------------------------------------------------------------ */}
-
       <ProfileSummary
         fullName={fullName}
         email={email}
         profileImage={profileImage}
-        role={role}
-        className="pb-6"
+        lastLoginAt={lastLoginAt}
+        logoutLoading={logoutLoading}
+        onProfile={onProfile}
+        onLogout={onLogout}
+        className="pb-4"
       />
 
-      <Separator />
+      <Separator className="my-4" />
 
-      {/* ------------------------------------------------------------------ */}
-      {/* Navigation                                                         */}
-      {/* ------------------------------------------------------------------ */}
-
-      <nav className="flex-1 py-6">
-        <ul className="space-y-2">
-          {navigation.map((item) => (
-            <li key={item.href}>
-              <Link
-                href={item.href}
-                className="block rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-muted"
-              >
-                {item.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <Separator />
-
-      {/* ------------------------------------------------------------------ */}
-      {/* Logout                                                             */}
-      {/* ------------------------------------------------------------------ */}
-
-      <Button
-        type="button"
-        variant="ghost"
-        className="mt-6 w-full justify-start text-destructive hover:text-destructive"
-        onClick={onLogout}
-      >
-        <LogOut className="mr-2 h-4 w-4" />
-        Logout
-      </Button>
+      <div className="custom-scroll flex-1 overflow-y-auto pb-6 pr-2">
+        <RoleNavigation role={role} />
+      </div>
     </div>
   )
 }

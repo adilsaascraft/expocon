@@ -61,6 +61,7 @@ export function RegisterForm() {
     defaultValues: {
       fullName: '',
       email: '',
+      mobile: '',
       password: '',
       confirmPassword: '',
     },
@@ -119,7 +120,7 @@ export function RegisterForm() {
       transition={{
         duration: 0.4,
       }}
-      className="mx-auto w-full max-w-md"
+      className="p-1 mx-auto w-full max-w-md"
     >
       <div className="rounded-2xl border bg-dark p-8 shadow-xl">
         {/* Header */}
@@ -149,7 +150,9 @@ export function RegisterForm() {
               name="fullName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>
+                    Full Name <span className="text-destructive">*</span>
+                  </FormLabel>
 
                   <FormControl>
                     <Input
@@ -172,7 +175,9 @@ export function RegisterForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email Address</FormLabel>
+                  <FormLabel>
+                    Email Address <span className="text-destructive">*</span>
+                  </FormLabel>
 
                   <FormControl>
                     <Input
@@ -181,6 +186,40 @@ export function RegisterForm() {
                       autoComplete="email"
                       placeholder="Enter your email"
                       disabled={isPending}
+                    />
+                  </FormControl>
+
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {/* Mobile Number */}
+            <FormField
+              control={form.control}
+              name="mobile"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>
+                    Mobile Number <span className="text-destructive">*</span>
+                  </FormLabel>
+
+                  <FormControl>
+                    <Input
+                      {...field}
+                      type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel"
+                      maxLength={10}
+                      placeholder="Enter your mobile number"
+                      disabled={isPending}
+                      onChange={(e) => {
+                        // Allow only digits and limit to 10 characters
+                        const value = e.target.value
+                          .replace(/\D/g, '')
+                          .slice(0, 10)
+                        field.onChange(value)
+                      }}
                     />
                   </FormControl>
 

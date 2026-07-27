@@ -34,7 +34,7 @@ export function VerifyEmailPage({ token }: VerifyEmailPageProps) {
   if (isPending) {
     return (
       <main className="container flex min-h-screen items-center justify-center py-12">
-        <div className="w-full max-w-md">
+        <div className="p-1 w-full max-w-md">
           <AppLoader
             title="Verifying your email..."
             description="Please wait while we verify your email address."

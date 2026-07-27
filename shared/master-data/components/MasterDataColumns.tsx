@@ -33,7 +33,9 @@ export function createMasterDataColumns<
       accessorKey,
       header,
       cell: ({ row }) => (
-        <span className="font-bold text-md">{String(row.original[accessorKey])}</span>
+        <span className="font-bold text-md">
+          {String(row.original[accessorKey])}
+        </span>
       ),
     },
     {
@@ -50,6 +52,7 @@ export function createMasterDataColumns<
     },
     {
       id: 'actions',
+      header: () => <div>Actions</div>,
       enableSorting: false,
       enableHiding: false,
       cell: ({ row }: { row: Row<TEntity> }) => (

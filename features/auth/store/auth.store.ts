@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-import type { AuthSession, AuthState } from '../types/auth.types'
+import type { AuthSession, AuthState, AuthUser } from '../types/auth.types'
 
 /**
  * -----------------------------------------------------------------------------
@@ -37,6 +37,16 @@ interface AuthStore extends AuthState {
    * - Silent refresh
    */
   restore(session: AuthSession): void
+
+  /**
+   * Update authenticated user.
+   *
+   * Used when:
+   * - Profile updated
+   * - Profile image uploaded
+   * - Profile image removed
+   */
+  updateUser(user: AuthUser): void
 
   /**
    * Logout current user.
@@ -89,6 +99,17 @@ export const useAuthStore = create<AuthStore>((set) => ({
       isAuthenticated: true,
       isInitializing: false,
     }),
+
+  /**
+   * ---------------------------------------------------------------------------
+   * Update Authenticated User
+   * ---------------------------------------------------------------------------
+   */
+  updateUser: (user) =>
+    set((state) => ({
+      user,
+      session: state.session,
+    })),
 
   logout: () =>
     set({

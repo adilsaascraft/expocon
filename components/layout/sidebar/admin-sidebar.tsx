@@ -1,12 +1,17 @@
 'use client'
 
 import Link from 'next/link'
-import { useMemo, useState, useEffect } from 'react'
+import { useMemo, useState } from 'react'
 import { usePathname } from 'next/navigation'
 
 import { Search } from 'lucide-react'
 
 import { Input } from '@/components/ui/input'
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
 
 import {
   Accordion,
@@ -22,21 +27,27 @@ import sideTabs from '@/components/layout/sidebar/admin-sections'
 export default function AdminSidebar() {
   const pathname = usePathname()
 
-  const [search, setSearch] = useState('')
-  const [expandedAccordion, setExpandedAccordion] = useState('')
+  /* -------------------------------------------------------------------------- */
+  /* State                                                                      */
+  /* -------------------------------------------------------------------------- */
 
-  // -----------------------------------
-  // Current Route
-  // -----------------------------------
+  const [search, setSearch] = useState('')
+
+ 
+
+  /* -------------------------------------------------------------------------- */
+  /* Current Route                                                              */
+  /* -------------------------------------------------------------------------- */
 
   const pathParts = pathname.split('/').filter(Boolean)
 
-  const currentBaseRoute = pathParts.slice(0, 2).join('/') // admin/staff
-  const currentSubRoute = pathParts[2] || '' // add-staff
+  const currentBaseRoute = pathParts.slice(0, 2).join('/')
 
-  // -----------------------------------
-  // Filter Tabs By Search
-  // -----------------------------------
+  const currentSubRoute = pathParts[2] ?? ''
+
+  /* -------------------------------------------------------------------------- */
+  /* Search Filter                                                              */
+  /* -------------------------------------------------------------------------- */
 
   const filteredTabs = useMemo(() => {
     if (!search.trim()) {
@@ -47,19 +58,19 @@ export default function AdminSidebar() {
 
     return sideTabs
       .map((tab) => {
-        const matchedMainTab = tab.name.toLowerCase().includes(keyword)
+        const parentMatch = tab.name.toLowerCase().includes(keyword)
 
-        const matchedSubtabs = tab.subtabs.filter((subtab) =>
+        const subtabs = tab.subtabs.filter((subtab) =>
           subtab.name.toLowerCase().includes(keyword),
         )
 
-        if (matchedMainTab) {
+        if (parentMatch) {
           return tab
         }
 
         return {
           ...tab,
-          subtabs: matchedSubtabs,
+          subtabs,
         }
       })
       .filter(
@@ -68,86 +79,113 @@ export default function AdminSidebar() {
       )
   }, [search])
 
-  // -----------------------------------
-  // Separate Tabs
-  // -----------------------------------
+  /* -------------------------------------------------------------------------- */
+  /* Split                                                                      */
+  /* -------------------------------------------------------------------------- */
 
   const simpleTabs = filteredTabs.filter((tab) => tab.subtabs.length === 0)
 
   const accordionTabs = filteredTabs.filter((tab) => tab.subtabs.length > 0)
 
-  // -----------------------------------
-  // Auto Expand Search Result
-  // -----------------------------------
+ 
 
-  useEffect(() => {
-    if (!search.trim()) {
-      setExpandedAccordion('')
-      return
-    }
-
+const defaultAccordion = useMemo(() => {
+  if (search.trim()) {
     const matched = accordionTabs.find((tab) => {
-      const mainMatch = tab.name.toLowerCase().includes(search.toLowerCase())
+      const keyword = search.toLowerCase()
 
-      const childMatch = tab.subtabs.some((sub) =>
-        sub.name.toLowerCase().includes(search.toLowerCase()),
+      return (
+        tab.name.toLowerCase().includes(keyword) ||
+        tab.subtabs.some((subtab) =>
+          subtab.name.toLowerCase().includes(keyword),
+        )
       )
-
-      return mainMatch || childMatch
     })
 
-    if (matched) {
-      setExpandedAccordion(matched.name)
-    }
-  }, [search, accordionTabs])
+    return matched ? [matched.name] : []
+  }
+
+  const active = sideTabs.find((tab) => tab.baseUrl === currentBaseRoute)
+
+  return active ? [active.name] : []
+}, [search, accordionTabs, currentBaseRoute])
+
+  /* -------------------------------------------------------------------------- */
+  /* Shared Classes                                                             */
+  /* -------------------------------------------------------------------------- */
+
+  const navItemClass = `
+    flex
+    h-11
+    items-center
+    rounded-lg
+    px-3
+    transition-all
+    duration-200
+  `
+
+  const activeClass = `
+    bg-background
+    text-foreground
+    shadow-sm
+  `
+
+  const inactiveClass = `
+    text-muted-foreground
+    hover:bg-muted/60
+    hover:text-background
+  `
+
+  const iconClass = `
+    h-5
+    w-5
+    shrink-0
+  `
 
   return (
     <aside
       className="
-        w-[240px]
         h-screen
-        bg-secondary-dark
+        w-64
+        shrink-0
         overflow-y-auto
-        scrollbar-thin
-        scrollbar-thumb-muted
-        scrollbar-track-transparent
-        custom-scrollbar
+        bg-secondary-dark
+        custom-scroll
       "
     >
-      <div className="p-3 mb-20">
-        {/* Heading */}
+      <div className="p-4 pb-20">
+        {/* ------------------------------------------------------------------ */}
+        {/* Header */}
+        {/* ------------------------------------------------------------------ */}
 
-        <h2 className="mb-4 text-lg font-semibold">Admin Panel</h2>
+        <h2 className="mb-5 text-lg font-semibold tracking-tight">
+          Admin Panel
+        </h2>
 
+        {/* ------------------------------------------------------------------ */}
         {/* Search */}
+        {/* ------------------------------------------------------------------ */}
 
-        <div className="relative mb-4">
-          <Search
-            className="
-              absolute
-              left-3
-              top-1/2
-              h-4
-              w-4
-              -translate-y-1/2
-              text-muted-foreground
-            "
-          />
+        <div className="relative mb-5">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
 
           <Input
-            placeholder="Search menu..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="
-              h-9
-              pl-9
-            "
+            placeholder="Search menu..."
+            className="h-10 pl-9"
           />
         </div>
 
-        {/* Simple Tabs */}
+        {/* ------------------------------------------------------------------ */}
+        {/* Navigation */}
+        {/* ------------------------------------------------------------------ */}
 
-        <div className="mb-1 space-y-1">
+        <nav className="space-y-1">
+          {/* ================================================================ */}
+          {/* Simple Tabs */}
+          {/* ================================================================ */}
+
           {simpleTabs.map((tab) => {
             const href = tab.baseUrl ? `/${tab.baseUrl}` : '/'
 
@@ -160,156 +198,105 @@ export default function AdminSidebar() {
                 key={tab.name}
                 href={href}
                 className={cn(
-                  `
-                    flex
-                    items-center
-                    gap-1
-                    rounded-md
-                    px-1
-                    py-1
-                    transition
-                    `,
-                  active
-                    ? `
-                      bg-background
-                      text-foreground
-                      `
-                    : `
-                      hover:bg-muted
-                      text-muted-foreground
-                      `,
+                  navItemClass,
+                  active ? activeClass : inactiveClass,
                 )}
               >
-                <tab.icon className="h-5 w-5" />
+                <tab.icon className={cn(iconClass, 'mr-3')} />
 
-                <span className="font-medium">{tab.name}</span>
+                <span className="truncate font-medium">{tab.name}</span>
               </Link>
             )
           })}
-        </div>
 
-        {/* Accordion Tabs */}
+          {/* ================================================================ */}
+          {/* Accordion */}
+          {/* ================================================================ */}
 
-        <Accordion
-          value={search.trim() ? [expandedAccordion] : undefined}
-          defaultValue={
-            accordionTabs.find((tab) => tab.baseUrl === currentBaseRoute)
-              ? [
-                  accordionTabs.find((tab) => tab.baseUrl === currentBaseRoute)
-                    ?.name!,
-                ]
-              : undefined
-          }
-          onValueChange={(value: any) => {
-            if (!search.trim()) {
-              const v = Array.isArray(value) ? (value[0] ?? '') : (value ?? '')
-              setExpandedAccordion(v)
-            }
-          }}
-          className="space-y-1"
-        >
-          {accordionTabs.map((tab) => (
-            <AccordionItem
-              key={tab.name}
-              value={tab.name}
-              className="
-                  rounded-md
-                  px-2
-                  not-last:border-none
-                "
-            >
-              <AccordionTrigger
-                className="
-                    py-2
-                    hover:no-underline
-                  "
-              >
-                <div
-                  className={cn(
-                    `
-                      flex
-                      items-center
-                      gap-3
-                      rounded-md
-                      px-2
-                      py-2
-                      w-full
-                      `,
-                    currentBaseRoute === tab.baseUrl
-                      ? `
-                        bg-background
-                        text-foreground
-                        `
-                      : `
-                        text-muted-foreground
-                        hover:bg-muted
-                        `,
-                  )}
+          <Accordion
+            key={`${pathname}-${search}`}
+            defaultValue={defaultAccordion}
+            multiple={false}
+          >
+            {accordionTabs.map((tab) => {
+              const parentActive = currentBaseRoute === tab.baseUrl
+
+              return (
+                <AccordionItem
+                  key={tab.name}
+                  value={tab.name}
+                  className="border-none"
                 >
-                  <tab.icon className="h-5 w-5" />
+                  <AccordionTrigger
+                    className={cn(
+                      navItemClass,
+                      parentActive ? activeClass : inactiveClass,
+                      'items-center py-0 hover:no-underline',
+                    )}
+                  >
+                    <tab.icon className={cn(iconClass, 'mr-3')} />
 
-                  <span className="font-medium">{tab.name}</span>
-                </div>
-              </AccordionTrigger>
+                    <span className="flex-1 truncate text-left font-medium">
+                      {tab.name}
+                    </span>
+                  </AccordionTrigger>
 
-              <AccordionContent>
-                <div
-                  className="
-                    ml-6
-                    border-l
-                    pl-3
-                    space-y-1
-                    pb-2
-                    "
-                >
-                  {tab.subtabs.map((subtab) => {
-                    const slug = subtab.name.toLowerCase().replace(/\s+/g, '-')
+                  <AccordionContent className="pb-0 pt-1">
+                    <div className="ml-[22px] space-y-1 border-l pl-5">
+                      {tab.subtabs.map((subtab) => {
+                        const slug = subtab.name
+                          .toLowerCase()
+                          .replace(/\s+/g, '-')
 
-                    const href = `/${tab.baseUrl}/${slug}`
+                        const href = `/${tab.baseUrl}/${slug}`
 
-                    const active =
-                      currentBaseRoute === tab.baseUrl &&
-                      currentSubRoute === slug
+                        const active =
+                          currentBaseRoute === tab.baseUrl &&
+                          currentSubRoute === slug
 
-                    return (
-                      <Link
-                        key={subtab.name}
-                        href={href}
-                        className={cn(
-                          `
-                              relative
-                              flex
-                              items-center
-                              gap-2
-                              rounded-md
-                              px-3
-                              py-2
-                              text-sm
-                              transition
-                              `,
-                          active
-                            ? `
-                                bg-background
-                                text-foreground
-                                font-medium
-                                `
-                            : `
-                                text-muted-foreground
-                                hover:bg-muted
-                                `,
-                        )}
-                      >
-                        <subtab.icon className="h-4 w-4" />
+                        return (
+                          <Tooltip>
+                            <TooltipTrigger
+                              render={
+                                <Link
+                                  key={subtab.name}
+                                  href={href}
+                                  className={cn(
+                                    `
+            flex
+            h-10
+            items-center
+            rounded-lg
+            px-3
+            text-sm
+            transition-all
+            duration-200
+          `,
+                                    active ? activeClass : inactiveClass,
+                                  )}
+                                >
+                                  <subtab.icon className="mr-3 h-4 w-4 shrink-0" />
 
-                        <span>{subtab.name}</span>
-                      </Link>
-                    )
-                  })}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
-        </Accordion>
+                                  <span className="truncate">
+                                    {subtab.name}
+                                  </span>
+                                </Link>
+                              }
+                            />
+
+                            <TooltipContent side="right">
+                              {subtab.name}
+                            </TooltipContent>
+                          </Tooltip>
+                        )
+                      })}
+                    </div>
+                  </AccordionContent>
+                </AccordionItem>
+              )
+            })}
+          </Accordion>
+        </nav>
       </div>
     </aside>
   )

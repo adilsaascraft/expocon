@@ -2,7 +2,7 @@
 
 import { Users } from 'lucide-react'
 
-import { DataTable } from '@/components/common/data-table'
+import { DataTable } from '@/components/common/data-table/data-table'
 import EntitySkeleton from '@/components/common/entity-skeleton'
 
 import { useUsers } from '@/features/admin/users/hooks/use-users'

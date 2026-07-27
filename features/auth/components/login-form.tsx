@@ -96,7 +96,7 @@ export function LoginForm() {
       transition={{
         duration: 0.4,
       }}
-      className="mx-auto w-full max-w-md"
+      className="p-1 mx-auto w-full max-w-md"
     >
       <div className="rounded-2xl border bg-dark p-8 shadow-xl">
         {/* ------------------------------------------------------------------ */}
@@ -109,8 +109,8 @@ export function LoginForm() {
           </h1>
 
           <p className="text-sm leading-6 text-muted-foreground">
-            Sign in to discover exhibitions, conferences, venues, organizers and
-            suppliers across India.
+            Sign in to add exhibitions, conferences, venues, associations and
+            companies across India.
           </p>
         </div>
 
@@ -204,7 +204,7 @@ export function LoginForm() {
           </form>
         </Form>
 
-        <p className="text-sm text-muted-foreground mt-3 text-center">
+        {/* <p className="text-sm text-muted-foreground mt-3 text-center">
           Don't have an account?{' '}
           <Link
             href={ROUTES.auth.signup}
@@ -212,7 +212,7 @@ export function LoginForm() {
           >
             Sign up
           </Link>
-        </p>
+        </p> */}
       </div>
     </motion.div>
   )

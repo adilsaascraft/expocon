@@ -48,10 +48,7 @@ interface MasterDataDialogProps<
    */
   isEditing?: boolean
 
-  /**
-   * Optional description.
-   */
-  description?: string
+  
 
   /**
    * Disable dialog while saving.
@@ -69,6 +66,8 @@ interface MasterDataDialogProps<
   children: ReactNode
 }
 
+
+
 export function MasterDataDialog<
   TEntity extends MasterDataEntity,
   TCreatePayload extends AnyRecord,
@@ -79,11 +78,21 @@ export function MasterDataDialog<
   open,
   onOpenChange,
   isEditing = false,
-  description,
   isPending = false,
   size = 'md',
   children,
 }: MasterDataDialogProps<TEntity, TCreatePayload, TUpdatePayload, TFieldKey>) {
+
+
+  const title = isEditing
+    ? `Edit ${config.entity.singular}`
+    : `Add ${config.entity.singular}`
+
+  const description = isEditing
+    ? `Update the existing ${config.entity.singular.toLowerCase()} information.`
+    : `Create a new ${config.entity.singular.toLowerCase()} for ExpoCon.`
+
+
   return (
     <Dialog
       open={open}
@@ -98,13 +107,9 @@ export function MasterDataDialog<
         className={dialogWidths[size]}
       >
         <DialogHeader>
-          <DialogTitle>
-            {isEditing
-              ? `Edit ${config.entity.singular}`
-              : `Add ${config.entity.singular}`}
-          </DialogTitle>
+          <DialogTitle className={'font-bold text-md text-center'}>{title}</DialogTitle>
 
-          {description && <DialogDescription>{description}</DialogDescription>}
+          <DialogDescription className={'text-center'}>{description}</DialogDescription>
         </DialogHeader>
 
         {children}

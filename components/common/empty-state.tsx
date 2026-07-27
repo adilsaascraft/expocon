@@ -47,7 +47,7 @@ export function EmptyState({
       <div
         className={cn(
           'mb-6 flex h-20 w-20 items-center justify-center rounded-full',
-          'bg-primary/10 text-primary',
+          'bg-background text-primary',
         )}
       >
         {icon ?? <SearchX className="h-10 w-10" />}

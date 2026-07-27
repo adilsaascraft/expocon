@@ -9,6 +9,10 @@ export const registerSchema = z
       .max(100, 'Full name cannot exceed 100 characters.'),
 
     email: z.email('Please enter a valid email address.').trim(),
+    mobile: z
+      .string()
+      .trim()
+      .regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number'),
 
     password: z
       .string()

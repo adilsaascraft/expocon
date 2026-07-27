@@ -1,5 +1,8 @@
 'use client'
 
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+
 import {
   Sheet,
   SheetContent,
@@ -8,15 +11,11 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet'
 
-import { ProfileAvatar } from './profile-avatar'
-import { ProfileMenu } from './profile-menu'
-
+import type { NavigationGroup } from '@/constants/routes/role-based-navigation'
 import type { UserRole } from '@/features/auth/types/auth.types'
 
-interface NavigationItem {
-  label: string
-  href: string
-}
+import { ProfileAvatar } from './profile-avatar'
+import { ProfileMenu } from './profile-menu'
 
 interface DesktopProfileProps {
   fullName: string
@@ -26,7 +25,11 @@ interface DesktopProfileProps {
 
   role: UserRole
 
-  navigation: NavigationItem[]
+  lastLoginAt?: string | null
+
+  logoutLoading?: boolean
+
+  navigation: NavigationGroup[]
 
   onLogout: () => void
 }
@@ -36,17 +39,33 @@ export function DesktopProfile({
   email,
   profileImage,
   role,
+  lastLoginAt,
+  logoutLoading,
   navigation,
   onLogout,
 }: DesktopProfileProps) {
+  const [open, setOpen] = useState(false)
+
+  const router = useRouter()
+
+  const handleProfile = () => {
+    setOpen(false)
+    router.push(`/${role}/profile/myprofile`)
+  }
+
+  const handleLogout = () => {
+    setOpen(false)
+    onLogout()
+  }
+
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
         render={
           <button
             type="button"
-            className="rounded-full outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             aria-label="Open profile menu"
+            className="rounded-full outline-none transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           />
         }
       >
@@ -64,8 +83,11 @@ export function DesktopProfile({
             email={email}
             profileImage={profileImage}
             role={role}
+            lastLoginAt={lastLoginAt}
+            logoutLoading={logoutLoading}
             navigation={navigation}
-            onLogout={onLogout}
+            onProfile={handleProfile}
+            onLogout={handleLogout}
           />
         </div>
       </SheetContent>

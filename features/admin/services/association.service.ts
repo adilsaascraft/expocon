@@ -7,7 +7,7 @@ import type {
   CreateAssociationTypePayload,
   UpdateAssociationTypePayload,
   DeleteAssociationTypeParams,
-} from '@/features/admin/types/types/association-type.types'
+} from '@/features/admin/association-types/type'
 
 class AssociationService {
   /**

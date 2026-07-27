@@ -6,7 +6,7 @@ import type {
   CreateCompanyTypePayload,
   UpdateCompanyTypePayload,
   DeleteCompanyTypeParams,
-} from '@/features/admin/types/types/company-type.types'
+} from '@/features/admin/company-types/type'
 
 class CompanyService {
   /**

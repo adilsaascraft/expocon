@@ -1,9 +1,8 @@
 'use client'
-
-import Link from 'next/link'
+import { useRouter } from 'next/navigation' 
 import { useEffect, useMemo, useState } from 'react'
 import { motion, type Variants } from 'framer-motion'
-import { Home } from 'lucide-react'
+import { ArrowLeft} from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 
@@ -75,7 +74,7 @@ const planets = [
 export default function NotFound() {
 
   const [missionComplete, setMissionComplete] = useState(false)
-
+  const router = useRouter()
   useEffect(() => {
     const timer = setTimeout(() => {
       setMissionComplete(true)
@@ -1170,31 +1169,35 @@ blur-sm
                 justify-center
               "
             >
-              <Link href="/">
-                <Button
-                  size="lg"
-                  className="
-                    group
-                    bg-cyan-500
-                    px-8
-                    text-white
-                    shadow-[0_0_30px_rgba(34,211,238,.5)]
-                    transition
-                    hover:bg-cyan-400
-                  "
-                >
-                  <Home
-                    className="
-                      mr-2
-                      h-5
-                      w-5
-                      transition
-                      group-hover:-translate-y-1
-                    "
-                  />
-                  Back Home
-                </Button>
-              </Link>
+
+  
+    <Button
+      size="lg"
+      onClick={() => router.back()}
+      className="
+        group
+        bg-cyan-500
+        px-8
+        text-white
+        shadow-[0_0_30px_rgba(34,211,238,.5)]
+        transition
+        hover:bg-cyan-400
+      "
+    >
+      <ArrowLeft
+        className="
+          mr-2
+          h-5
+          w-5
+          transition
+          group-hover:-translate-x-1
+        "
+      />
+      Go Back
+    </Button>
+  
+
+
             </motion.div>
 
             {/* System Status */}
@@ -1234,3 +1237,5 @@ blur-sm
     </main>
   )
 }
+
+
