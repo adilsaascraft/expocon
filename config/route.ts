@@ -116,7 +116,7 @@ export const ROUTES = {
     },
 
     communication: {
-      add: '/admin/communication/add-communication',
+      add: '/admin/communication/add-key-contact',
     },
 
     advertisement: {
