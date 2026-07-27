@@ -109,12 +109,12 @@ export function ExhibitionForm({
               name="eventName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Event Name</FormLabel>
+                  <FormLabel>Exhibition Name</FormLabel>
 
                   <FormControl>
                     <Input
                       {...field}
-                      placeholder="Enter event name"
+                      placeholder="Enter exhibition name"
                       disabled={isPending}
                     />
                   </FormControl>
@@ -131,7 +131,7 @@ export function ExhibitionForm({
               name="eventShortName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Event Short Name</FormLabel>
+                  <FormLabel>Exhibition Short Name</FormLabel>
 
                   <FormControl>
                     <Input

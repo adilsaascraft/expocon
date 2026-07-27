@@ -45,7 +45,7 @@ export function exhibitionColumns({
 
     {
       id: 'event',
-      header: 'Event',
+      header: 'Exhibition',
       cell: ({ row }) => (
         <div className="space-y-1">
           <p className="font-medium">{row.original.eventName || FALLBACK}</p>
@@ -55,6 +55,19 @@ export function exhibitionColumns({
           </p>
         </div>
       ),
+    },
+
+    /* ---------------------------------------------------------------------- */
+    /* Exhibition Type                                                          */
+    /* ---------------------------------------------------------------------- */
+
+    {
+      accessorKey: 'exhibitionTypeId.exhibitionTypeName',
+
+      header: 'Exhibition Type',
+
+      cell: ({ row }) =>
+        row.original.exhibitionTypeId?.exhibitionTypeName ?? FALLBACK,
     },
 
     /* ---------------------------------------------------------------------- */
@@ -77,19 +90,6 @@ export function exhibitionColumns({
       header: 'Entry Type',
 
       cell: ({ row }) => row.original.entryTypeId?.entryTypeName ?? FALLBACK,
-    },
-
-    /* ---------------------------------------------------------------------- */
-    /* Exhibition Type                                                          */
-    /* ---------------------------------------------------------------------- */
-
-    {
-      accessorKey: 'exhibitionTypeId.exhibitionTypeName',
-
-      header: 'Exhibition Type',
-
-      cell: ({ row }) =>
-        row.original.exhibitionTypeId?.exhibitionTypeName ?? FALLBACK,
     },
 
     /* ---------------------------------------------------------------------- */
